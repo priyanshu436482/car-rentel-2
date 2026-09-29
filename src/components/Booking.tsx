@@ -3,6 +3,9 @@ import { CheckCircle2 } from 'lucide-react'
 
 const CAR_OPTIONS = ['Nova Compact', 'Summit SUV', 'Horizon Convertible']
 const STORAGE_KEY = 'driveeasy-bookings'
+// TODO: replace with DriveEasy's real WhatsApp business number, in international
+// format with no "+", spaces or leading zero (e.g. country code + number).
+const WHATSAPP_NUMBER = '15551234567'
 
 interface BookingRecord {
   name: string
@@ -52,6 +55,19 @@ export function Booking() {
     setError(null)
     setSubmitted(true)
     form.reset()
+
+    const message = [
+      'Hi DriveEasy! I would like to confirm my car booking:',
+      `Name: ${record.name}`,
+      `Email: ${record.email}`,
+      `Car: ${record.car}`,
+      `Pickup Location: ${record.location}`,
+      `Pickup Date: ${record.pickupDate}`,
+      `Return Date: ${record.returnDate}`,
+    ].join('\n')
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
   }
 
   return (
